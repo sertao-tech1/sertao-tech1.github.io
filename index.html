@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sertão Tech | Aplicativos feitos no sertão do Ceará</title>
+  <meta name="description" content="Sertão Tech é uma empresa de tecnologia de Quixeramobim, Ceará. Conheça os aplicativos Resenha Score e Rota Boa." />
+  <meta name="theme-color" content="#C9F24D" />
+  <link rel="canonical" href="https://sertao-tech1.github.io/" />
+  <link rel="icon" href="./assets/logo-sertao-tech.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/logo-sertao-tech.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Sertão Tech" />
+  <meta property="og:description" content="Aplicativos feitos no sertão do Ceará." />
+  <meta property="og:url" content="https://sertao-tech1.github.io/" />
+  <meta property="og:image" content="https://sertao-tech1.github.io/assets/logo-sertao-tech.png" />
+  <style>
+    @font-face { font-family: "Unbounded"; src: url("./assets/unbounded.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+    @font-face { font-family: "Onest"; src: url("./assets/onest.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+    :root { --limao: #C9F24D; --mata: #12261C; --sol: #FF5A1F; --claro: #F4F8E8; --lado: clamp(20px, 5vw, 72px); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Onest", system-ui, sans-serif; font-size: 18px; line-height: 1.6; color: var(--mata); background: var(--claro); }
+    h1, h2, h3, .marca { font-family: "Unbounded", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.035em; line-height: 1.12; text-wrap: balance; }
+    a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 2px; }
+    a:hover { text-decoration-color: var(--sol); }
+    :focus-visible { outline: 3px solid var(--sol); outline-offset: 4px; border-radius: 4px; }
+    .largura { max-width: 1200px; margin-inline: auto; padding-inline: var(--lado); }
+
+    /* abertura */
+    .abertura { background: var(--limao); overflow: hidden; }
+    .topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-block: 20px; }
+    .marca { font-size: 20px; text-decoration: none; padding-block: 10px; }
+    .topo nav { display: flex; gap: 24px; }
+    .topo nav a { padding-block: 10px; font-weight: 600; text-decoration-color: transparent; }
+    .topo nav a:hover { text-decoration-color: var(--sol); }
+    .cena { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+    .cena .texto { padding-block: clamp(48px, 9vw, 120px); }
+    h1 { font-size: clamp(36px, 5.6vw, 72px); }
+    .cena p { margin-top: 24px; max-width: 34ch; font-size: clamp(18px, 1.6vw, 21px); }
+    .cena svg { display: block; width: 100%; max-width: 440px; height: auto; justify-self: end; }
+    .sol { animation: nascer 1.1s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes nascer { from { transform: translateY(150px); } }
+
+    /* aplicativos */
+    .apps { background: var(--mata); color: var(--claro); padding-block: clamp(64px, 9vw, 112px); }
+    h2 { font-size: clamp(28px, 3.6vw, 44px); }
+    .apps h2 { color: var(--limao); }
+    .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px 48px; padding-block: 40px; border-top: 1px solid rgb(201 242 77 / .28); }
+    .app:first-of-type { margin-top: 40px; }
+    .app:last-of-type { padding-bottom: 0; }
+    h3 { font-size: clamp(24px, 2.6vw, 32px); }
+    .situacao { margin-top: 8px; color: var(--limao); }
+    .app .desc { max-width: 56ch; }
+    .links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 16px; list-style: none; }
+    .links a { display: inline-block; padding-block: 8px; font-weight: 600; }
+
+    /* sobre e contato */
+    .sobre { padding-block: clamp(64px, 9vw, 112px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px 48px; }
+    .sobre p { max-width: 58ch; }
+    .sobre p + p { margin-top: 16px; }
+    .email { display: inline-block; margin-top: 16px; font-size: clamp(20px, 2.8vw, 32px); font-weight: 700; overflow-wrap: anywhere; }
+    .contato { grid-column: 2; margin-top: 32px; }
+
+    footer { border-top: 1px solid rgb(18 38 28 / .2); padding-block: 32px; font-size: 16px; }
+    footer .largura { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 48px; }
+
+    @media (max-width: 760px) {
+      .cena, .app, .sobre { grid-template-columns: minmax(0, 1fr); }
+      .cena { gap: 0; }
+      .cena .texto { padding-block: 40px 24px; }
+      .cena svg { max-width: 270px; }
+      .contato { grid-column: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .sol { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="abertura">
+    <div class="largura">
+      <div class="topo">
+        <a class="marca" href="./">Sertão Tech</a>
+        <nav aria-label="Principal">
+          <a href="#aplicativos">Aplicativos</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+      <div class="cena">
+        <div class="texto">
+          <h1>Aplicativos feitos no sertão do Ceará</h1>
+          <p>A Sertão Tech cria aplicativos de celular para o dia a dia de quem vive no Brasil.</p>
+        </div>
+        <!-- o mandacaru nasce da seção escura logo abaixo -->
+        <svg viewBox="90 60 336 380" fill="none" aria-hidden="true">
+          <circle class="sol" cx="372" cy="116" r="40" fill="#FF5A1F" />
+          <g stroke="#12261C" stroke-width="72" stroke-linecap="round">
+            <path d="M256 480 V130" />
+            <path d="M250 338 H196 A56 56 0 0 1 140 282 V232" />
+            <path d="M262 292 H316 A56 56 0 0 0 372 236 V216" />
+          </g>
+          <circle cx="256" cy="130" r="15" fill="#C9F24D" />
+          <circle cx="140" cy="232" r="15" fill="#C9F24D" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="apps" id="aplicativos">
+      <div class="largura">
+        <h2>Nossos aplicativos</h2>
+
+        <article class="app">
+          <div>
+            <h3>Resenha Score</h3>
+            <p class="situacao">Disponível para Android</p>
+          </div>
+          <div>
+            <p class="desc">Futebol ao vivo no celular: resultados, jogos do dia, estatísticas e notícias, com bolão para disputar com os amigos.</p>
+            <ul class="links">
+              <li><a href="https://play.google.com/store/apps/details?id=com.sertaotech.resenhascorefc">Ver na Google Play</a></li>
+              <li><a href="https://sertao-tech1.github.io/resenha-terms/terms/">Termos de Uso</a></li>
+              <li><a href="https://sertao-tech1.github.io/resenha-terms/privacy-policy/">Política de Privacidade</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="app">
+          <div>
+            <h3>Rota Boa</h3>
+            <p class="situacao">Em breve</p>
+          </div>
+          <div>
+            <p class="desc">Ajuda motoristas a encontrar bons postos de combustíveis, com as avaliações de quem abastece e os dados oficiais da ANP.</p>
+            <ul class="links">
+              <li><a href="https://sertao-tech1.github.io/rota-boa-terms/terms/">Termos de Uso</a></li>
+              <li><a href="https://sertao-tech1.github.io/rota-boa-terms/privacy-policy/">Política de Privacidade</a></li>
+              <li><a href="https://sertao-tech1.github.io/rota-boa-terms/delete-account/">Excluir conta e dados</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sobre largura" id="sobre">
+      <h2>Sobre a Sertão Tech</h2>
+      <div>
+        <p>Somos uma empresa de tecnologia de Quixeramobim, no Sertão Central do Ceará, fundada em 2026 por Ruan Lima.</p>
+        <p>Cada aplicativo tem seus próprios Termos de Uso e Política de Privacidade, com os links acima.</p>
+      </div>
+      <div class="contato" id="contato">
+        <h2>Fale com a gente</h2>
+        <a class="email" href="mailto:sertaotech1@gmail.com">sertaotech1@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="largura">
+      <p>66.878.684 Ruan Robson de Brito Lima (Sertão Tech)<br />CNPJ 66.878.684/0001-37</p>
+      <p>Quixeramobim, Ceará, Brasil<br />Este site não usa cookies.</p>
+    </div>
+  </footer>
+</body>
+</html>
